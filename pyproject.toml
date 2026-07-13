@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spotify-tui"
+version = "0.1.0"
+description = "A vibey terminal Spotify controller"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=0.80.0",
+    "spotipy>=2.24.0",
+    "pillow>=10.0.0",
+    "colorthief>=0.2.1",
+]
+
+[project.scripts]
+rootnote = "app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]

@@ -1,0 +1,28 @@
+/* Dynamic palette — rewritten by apply_theme() */
+TrackList {
+    background: #000000;
+}
+TrackList > ListItem {
+    background: #000000;
+}
+TrackList > ListItem.-hovered {
+    background: #121212;
+}
+TrackList > ListItem.-highlight {
+    background: #166608;
+    color: #00ff41;
+}
+TrackList:focus > ListItem.-highlight {
+    background: #39ff14;
+    color: #000000;
+    text-style: bold;
+}
+#queue-title {
+    color: #00ff41;
+}
+#queue-status {
+    color: #003d0f;
+}
+#search-status {
+    color: #003d0f;
+}
