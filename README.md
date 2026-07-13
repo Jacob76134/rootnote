@@ -1,6 +1,6 @@
 # rootnote
 
-Spotify in your terminal — without the browser, without the Electron app, without the noise.
+Spotify in your terminal. Play, queue, and customize without opening a browser or app.
 
 ![now playing](assets/main.png)
 
