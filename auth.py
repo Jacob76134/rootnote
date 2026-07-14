@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import spotipy
+from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyPKCE
 
-# Your Spotify Developer app Client ID.
-# Create a free app at https://developer.spotify.com/dashboard and add
-# http://127.0.0.1:8888/callback as a Redirect URI — one time, by you.
-# Users never need their own app or credentials.
-CLIENT_ID    = "6ec30a3054d14434a808e8ffc528a176"
+load_dotenv()
+
+CLIENT_ID    = os.environ.get("SPOTIPY_CLIENT_ID", "")
 REDIRECT_URI = "http://127.0.0.1:8888/callback"
 
 SCOPES = " ".join([
@@ -29,6 +29,12 @@ CACHE_PATH = CACHE_DIR / "token.json"
 
 def get_spotify() -> spotipy.Spotify:
     """Return an authenticated Spotify client, prompting OAuth if needed."""
+    if not CLIENT_ID:
+        raise EnvironmentError(
+            "SPOTIPY_CLIENT_ID is not set. "
+            "Add it to a .env file in the rootnote directory. "
+            "See the README for setup instructions."
+        )
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     auth_manager = SpotifyPKCE(
         client_id=CLIENT_ID,

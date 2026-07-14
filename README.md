@@ -37,6 +37,23 @@ rootnote is a full Spotify controller that lives in your terminal. It registers 
 
 ---
 
+## Spotify app setup
+
+rootnote uses the Spotify API, which requires a Client ID from a Spotify Developer app. This is free and takes about two minutes.
+
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) and create a new app (name it anything)
+2. In the app settings, add `http://127.0.0.1:8888/callback` as a Redirect URI and save
+3. Copy the **Client ID** from the app overview
+4. In the rootnote directory, copy `.env.example` to `.env` and fill in your Client ID:
+
+```
+SPOTIPY_CLIENT_ID=your_client_id_here
+```
+
+> rootnote will be submitted for Spotify's extended quota approval, which will remove this requirement. Until then, each user needs their own Client ID.
+
+---
+
 ## Getting started
 
 ### Linux / macOS
