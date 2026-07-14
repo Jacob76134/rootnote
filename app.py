@@ -17,7 +17,7 @@ from widgets.app_bar import AppBar
 
 
 class SpotifyTUI(App):
-    """rootnote — a vibey terminal Spotify controller."""
+    """rootnote terminal Spotify controller."""
 
     CSS_PATH = "theme.tcss"
     TITLE    = "rootnote"
@@ -39,14 +39,10 @@ class SpotifyTUI(App):
         try:
             sp     = get_spotify()
             client = SpotifyClient(sp)
-            user   = client.current_user()
+            # Call directly (not through _call) so real exceptions surface.
+            user   = sp.current_user()
             if user is None:
-                # current_user() returns None on any API failure (network,
-                # bad token, etc.) — don't push a broken NowPlayingScreen.
-                raise Exception(
-                    "Could not reach Spotify API. "
-                    "Check your credentials, network, and that your .env is set up."
-                )
+                raise Exception("Could not reach Spotify API.")
             display = user.get("display_name") or user.get("id", "")
             self.app.call_from_thread(
                 self.query_one("#status", Static).update,
@@ -93,12 +89,12 @@ class SpotifyTUI(App):
             self.player.stop()
             self.player = None
 
-    # ── theme ──────────────────────────────────────────────────────────────────
+    # theme
 
     def apply_current_theme(self) -> None:
         apply_theme(self, self.config)
 
-    # ── sign out ───────────────────────────────────────────────────────────────
+    # sign out
 
     def sign_out(self) -> None:
         if self.player:
@@ -116,7 +112,7 @@ def main() -> None:
         # Trigger it here in the plain terminal first so the user can log in
         # before the UI launches. The token is cached on disk, then the TUI
         # worker loads it from cache instantly (no second browser prompt).
-        print("No Spotify session found — opening browser for authentication...")
+        print("No Spotify session found; opening browser for authentication...")
         try:
             sp = get_spotify()
             sp.current_user()  # forces the OAuth flow + token exchange
