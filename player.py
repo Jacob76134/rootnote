@@ -1,7 +1,6 @@
 """librespot subprocess — Spotify Connect playback device."""
 from __future__ import annotations
 
-import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -23,7 +22,6 @@ class LibrespotProcess:
 
     def __init__(self) -> None:
         self._process: subprocess.Popen | None = None
-        self._external_pid: int | None = None
         self._log_fh = None
 
     @staticmethod
@@ -36,16 +34,9 @@ class LibrespotProcess:
         """Kill any librespot processes left over from a previous session."""
         subprocess.run(["pkill", "-x", "librespot"], capture_output=True)
 
-    def attach_existing(self) -> None:
-        """Attach to an already-running librespot without spawning a new one."""
-        result = subprocess.run(
-            ["pgrep", "-x", "librespot"], capture_output=True, text=True
-        )
-        if result.returncode == 0:
-            self._external_pid = int(result.stdout.strip().split()[0])
-
     def start(self, access_token: str) -> None:
-        """Launch librespot authenticated with the given Spotify access token."""
+        """Kill any stale instance, then launch librespot with the given token."""
+        self.kill_existing()
         _LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
         self._log_fh = open(_LOG_PATH, "w")
         self._process = subprocess.Popen(
@@ -62,7 +53,7 @@ class LibrespotProcess:
             stdout=self._log_fh,
             stderr=self._log_fh,
             stdin=subprocess.DEVNULL,
-            start_new_session=True,  # detach from our controlling terminal
+            start_new_session=True,
         )
 
     def restart(self, access_token: str) -> None:
@@ -72,30 +63,23 @@ class LibrespotProcess:
 
     def stop(self) -> None:
         """Terminate librespot gracefully, with a kill fallback."""
-        if self._process is None:
-            return
-        if self._process.poll() is None:
-            self._process.terminate()
-            try:
-                self._process.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                self._process.kill()
-        self._process = None
+        if self._process is not None:
+            if self._process.poll() is None:
+                self._process.terminate()
+                try:
+                    self._process.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    self._process.kill()
+            self._process = None
         if self._log_fh:
             try:
                 self._log_fh.close()
             except Exception:
                 pass
             self._log_fh = None
+        # Belt-and-suspenders: kill anything that slipped through.
+        self.kill_existing()
 
     @property
     def running(self) -> bool:
-        if self._process is not None and self._process.poll() is None:
-            return True
-        if self._external_pid is not None:
-            try:
-                os.kill(self._external_pid, 0)
-                return True
-            except (ProcessLookupError, PermissionError):
-                self._external_pid = None
-        return False
+        return self._process is not None and self._process.poll() is None

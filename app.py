@@ -1,7 +1,6 @@
 """Textual App entrypoint."""
 from __future__ import annotations
 
-import subprocess
 import time
 from pathlib import Path
 
@@ -58,21 +57,13 @@ class SpotifyTUI(App):
             # Falls back silently if the binary isn't installed.
             if LibrespotProcess.available():
                 self.player = LibrespotProcess()
-                already_up  = subprocess.run(
-                    ["pgrep", "-x", "librespot"], capture_output=True
-                ).returncode == 0
-
-                if already_up:
-                    # Reuse the running instance — don't spawn a second one.
-                    self.player.attach_existing()
-                else:
-                    token = client.get_access_token()
-                    if token:
-                        self.player.start(token)
-                        self.app.call_from_thread(
-                            self.query_one("#status", Static).update,
-                            f"Connected as [bold green]{display}[/] — starting device...",
-                        )
+                token = client.get_access_token()
+                if token:
+                    self.player.start(token)
+                    self.app.call_from_thread(
+                        self.query_one("#status", Static).update,
+                        f"Connected as [bold green]{display}[/] — starting device...",
+                    )
 
                 # Either way, pin the rootnote device (up to 20s to appear).
                 for _ in range(40):
