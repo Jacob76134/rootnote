@@ -63,10 +63,16 @@ class SpotifyClient:
         return (result or {}).get("devices", [])
 
     def _active_device_id(self) -> str | None:
-        """Return the pinned target device if set, else the first available."""
+        """Return the pinned target device if set, else search for rootnote, else first available."""
         if self.target_device_id:
             return self.target_device_id
         devices = self.list_devices()
+        # Prefer rootnote if it just registered but wasn't pinned yet.
+        for d in devices:
+            if d.get("name") == "rootnote":
+                self.target_device_id   = d["id"]
+                self.target_device_name = d["name"]
+                return d["id"]
         return devices[0]["id"] if devices else None
 
     def play_track(self, uri: str) -> str | None:

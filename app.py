@@ -74,8 +74,8 @@ class SpotifyTUI(App):
                             f"Connected as [bold green]{display}[/] — starting device...",
                         )
 
-                # Either way, pin the rootnote device (up to 8s to appear).
-                for _ in range(16):
+                # Either way, pin the rootnote device (up to 20s to appear).
+                for _ in range(40):
                     time.sleep(0.5)
                     for d in client.list_devices():
                         if d.get("name") == "rootnote":

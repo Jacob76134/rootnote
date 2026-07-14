@@ -260,8 +260,20 @@ class NowPlayingScreen(Screen):
         if player is None or not player.running:
             return
         token = self._client.get_access_token()
-        if token:
-            player.restart(token)
+        if not token:
+            return
+        player.restart(token)
+        # Re-pin the device ID — librespot gets a new session after restart.
+        self._client.target_device_id = None
+        for _ in range(40):
+            time.sleep(0.5)
+            for d in self._client.list_devices():
+                if d.get("name") == "rootnote":
+                    self._client.target_device_id   = d["id"]
+                    self._client.target_device_name = d["name"]
+                    break
+            if self._client.target_device_id:
+                break
 
     # ── audio features ────────────────────────────────────────────────────────
 
