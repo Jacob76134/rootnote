@@ -120,6 +120,8 @@ rootnote
 
 > **Note:** Album art (chafa) is not available on Windows. Everything else works the same.
 
+> **After updating rootnote on Windows**, run `pip install -e . --force-reinstall --no-deps` to clear stale bytecode cache.
+
 ---
 
 On first launch, a browser window opens for Spotify login. Once you authorize, your token is cached and you're never asked again.
