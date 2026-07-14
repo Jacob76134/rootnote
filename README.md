@@ -26,7 +26,11 @@ rootnote is a full Spotify controller that lives in your terminal. It registers 
 
 **Device switcher:** switch Spotify Connect output on the fly with `O`, between rootnote and any other active device.
 
-**Themes:** modern and retro styles with multiple presets. Switch between them live from the settings screen.
+**Themes:** modern and retro styles with multiple presets, switchable live from the settings screen.
+
+| Modern — Dracula | Retro — Phosphor Green | Retro — Amber |
+|:---:|:---:|:---:|
+| ![dracula](assets/modernDracula.png) | ![phosphor green](assets/retroPhosphorGreen.png) | ![amber](assets/retroAmber.png) |
 
 - Modern: `spotify`, `catppuccin-mocha`, `nord`, `gruvbox`, `dracula`, `tokyo-night`
 - Retro: `phosphor-green`, `amber`, `matrix`, `cyberpunk`
@@ -35,20 +39,22 @@ rootnote is a full Spotify controller that lives in your terminal. It registers 
 
 ## Getting started
 
-### Prerequisites
+### Linux / macOS
+
+**Prerequisites:**
 
 - Python 3.11+
 - A Spotify **Premium** account
 - [`librespot`](https://github.com/librespot-org/librespot) — registers rootnote as a Spotify Connect device
   - Arch: `pacman -S librespot`
   - macOS: `brew install librespot`
-  - Other: see [librespot releases](https://github.com/librespot-org/librespot/releases)
+  - Debian/Ubuntu: see [librespot releases](https://github.com/librespot-org/librespot/releases)
 - [`chafa`](https://hpjansson.org/chafa/) for album art (optional)
   - Arch: `pacman -S chafa`
   - macOS: `brew install chafa`
   - Debian/Ubuntu: `apt install chafa`
 
-### Install and run
+**Install and run:**
 
 ```bash
 git clone https://github.com/Jacob76134/rootnote.git
@@ -65,6 +71,39 @@ cd rootnote
 uv sync
 rootnote
 ```
+
+---
+
+### Windows
+
+**Prerequisites:**
+
+- Python 3.11+ from [python.org](https://www.python.org/downloads/) — check "Add to PATH" during install
+- A Spotify **Premium** account
+- `librespot` — download the latest Windows binary from [librespot releases](https://github.com/librespot-org/librespot/releases) and place it somewhere on your PATH (e.g. `C:\Windows\System32\`)
+- Windows Terminal is recommended for the best rendering
+
+**Install and run:**
+
+```powershell
+git clone https://github.com/Jacob76134/rootnote.git
+cd rootnote
+pip install -e .
+rootnote
+```
+
+Or with `uv`:
+
+```powershell
+git clone https://github.com/Jacob76134/rootnote.git
+cd rootnote
+uv sync
+rootnote
+```
+
+> **Note:** Album art (chafa) is not available on Windows. Everything else works the same.
+
+---
 
 On first launch, a browser window opens for Spotify login. Once you authorize, your token is cached and you're never asked again.
 
@@ -93,7 +132,7 @@ On first launch, a browser window opens for Spotify login. Once you authorize, y
 
 ## Configuration
 
-Config is stored at `~/.config/spotify-tui/config.toml` and written automatically when you change themes in the settings screen. You can also edit it by hand:
+Config is stored at `~/.config/spotify-tui/config.toml` (Linux/macOS) or `%APPDATA%\spotify-tui\config.toml` (Windows) and written automatically when you change themes. You can also edit it by hand:
 
 ```toml
 [theme]
