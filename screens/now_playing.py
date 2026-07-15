@@ -262,6 +262,7 @@ class NowPlayingScreen(Screen):
         token = self._client.get_access_token()
         if not token:
             return
+        was_playing = self._is_playing
         player.restart(token)
         # Re-pin the device ID; librespot gets a new session after restart.
         self._client.target_device_id = None
@@ -274,6 +275,12 @@ class NowPlayingScreen(Screen):
                     break
             if self._client.target_device_id:
                 break
+        # The restart tears down the old Connect session without telling
+        # Spotify to pause, so it can keep reporting is_playing/progress
+        # against a device that's no longer there. Explicitly hand playback
+        # to the new session so it actually keeps going.
+        if was_playing and self._client.target_device_id:
+            self._client.transfer_playback(self._client.target_device_id, play=True)
 
     # audio features
 

@@ -101,6 +101,9 @@ class SpotifyClient:
         except (RequestsConnectionError, OSError) as e:
             return str(e)
 
+    def transfer_playback(self, device_id: str, play: bool = True) -> None:
+        self._call(self._sp.transfer_playback, device_id, force_play=play)
+
     def queue(self) -> dict | None:
         return self._call(self._sp.queue)
 
