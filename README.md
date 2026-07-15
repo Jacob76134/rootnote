@@ -18,7 +18,7 @@ rootnote is a full Spotify controller that lives in your terminal. It registers 
 
 ![search](assets/search.png)
 
-**Album art:** renders cover art directly in the terminal using [chafa](https://hpjansson.org/chafa/).
+**Album art:** renders cover art directly in the terminal as half-block ANSI art, rescaling live as you resize the window.
 
 **Live visualizer:** an animated bar visualizer that pulses to the tempo and energy of the current track.
 
@@ -66,10 +66,6 @@ SPOTIPY_CLIENT_ID=your_client_id_here
   - Arch: `pacman -S librespot`
   - macOS: `brew install librespot`
   - Debian/Ubuntu: see [librespot releases](https://github.com/librespot-org/librespot/releases)
-- [`chafa`](https://hpjansson.org/chafa/) for album art (optional)
-  - Arch: `pacman -S chafa`
-  - macOS: `brew install chafa`
-  - Debian/Ubuntu: `apt install chafa`
 
 **Install and run:**
 
@@ -117,8 +113,6 @@ cd rootnote
 uv sync
 rootnote
 ```
-
-> **Note:** Album art (chafa) is not available on Windows. Everything else works the same.
 
 > **After updating rootnote on Windows**, run `pip install -e . --force-reinstall --no-deps` to clear stale bytecode cache.
 
@@ -172,3 +166,9 @@ border_style = "rounded"  # "rounded" | "square" | "none"
 - Playlist management (create, edit, reorder)
 - mpris2 integration for desktop media controls
 - API retry logic and network loss handling
+
+---
+
+## Thanks
+
+Shoutout to [B-O-V-I-C-E](https://github.com/B-O-V-I-C-E) for recommending the Pillow-based album art renderer.
