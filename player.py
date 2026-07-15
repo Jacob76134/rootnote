@@ -1,4 +1,4 @@
-"""librespot subprocess — Spotify Connect playback device."""
+"""librespot subprocess."""
 from __future__ import annotations
 
 import shutil
@@ -13,7 +13,7 @@ class LibrespotProcess:
     """Wraps a librespot subprocess registered as a Spotify Connect device.
 
     librespot handles the Spotify Connect protocol, audio decoding, and
-    output. rootnote's existing Web API calls stay the same — they just
+    output. rootnote's existing Web API calls stay the same; they just
     target this device instead of an external one.
 
     Requires the `librespot` binary on PATH. If it isn't present,

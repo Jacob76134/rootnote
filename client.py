@@ -12,7 +12,7 @@ from spotipy.exceptions import SpotifyException
 class SpotifyClient:
     def __init__(self, sp: spotipy.Spotify) -> None:
         self._sp = sp
-        # Pinned output device — set on startup (defaults to rootnote if
+        # Pinned output device; set on startup (defaults to rootnote if
         # available) and updated via the device picker. None = use whatever
         # Spotify considers the active device.
         self.target_device_id:   str | None = None
@@ -29,7 +29,7 @@ class SpotifyClient:
         except (RequestsConnectionError, OSError):
             return None
 
-    # --- read ---
+    # read
 
     def current_playback(self) -> dict | None:
         return self._call(self._sp.current_playback)
@@ -110,7 +110,7 @@ class SpotifyClient:
             return results[0]
         return None
 
-    # --- write ---
+    # write
 
     def play_pause(self, is_playing: bool) -> None:
         if is_playing:

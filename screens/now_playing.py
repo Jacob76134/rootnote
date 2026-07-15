@@ -148,7 +148,7 @@ class NowPlayingScreen(Screen):
         # Defer so Textual finishes re-applying CSS before we override with palette colors.
         self.call_after_refresh(self.app.apply_current_theme)
 
-    # ── smooth progress interpolation ─────────────────────────────────────────
+    # smooth progress interpolation
 
     def _tick_progress(self) -> None:
         if not self._is_playing or self._duration_ms <= 1:
@@ -158,7 +158,7 @@ class NowPlayingScreen(Screen):
         self.query_one("#elapsed", Static).update(_fmt_ms(estimated))
         self.query_one(TrackProgressBar).sync(estimated, self._duration_ms)
 
-    # ── API poll ──────────────────────────────────────────────────────────────
+    # API poll
 
     @work(thread=True, exclusive=True)
     def _poll(self) -> None:
@@ -213,7 +213,7 @@ class NowPlayingScreen(Screen):
                 self.query_one(AlbumArt).load(images[0]["url"], track_id)
             self._fetch_audio_features(track_id)
 
-        # ── retro bar (always updated; display toggled by apply_theme) ────────
+        # retro bar (always updated; display toggled by apply_theme)
         if is_retro:
             track_line = f"[bold]>> {track.upper()}[/]"
             info_line  = f"ARTIST: {artists.upper()}  ─  ALBUM: {album.upper()}"
@@ -233,7 +233,7 @@ class NowPlayingScreen(Screen):
         )
         self.query_one("#controls-retro", Static).update(retro_ctrl)
 
-        # ── modern bar (always updated; display toggled by apply_theme) ───────
+        # modern bar (always updated; display toggled by apply_theme)
         accent    = get_palette(self.app.config)["accent"]
         play_icon = "⏸" if self._is_playing else "▶"
         rpt_icon  = "↻¹" if self._repeat == "track" else "↻"
@@ -251,7 +251,7 @@ class NowPlayingScreen(Screen):
         self.query_one(Visualizer).update_playing(self._is_playing)
         self.query_one("#status-bar",   Static).update(status_line)
 
-    # ── librespot token refresh ───────────────────────────────────────────────
+    # librespot token refresh
 
     @work(thread=True)
     def _refresh_player_token(self) -> None:
@@ -263,7 +263,7 @@ class NowPlayingScreen(Screen):
         if not token:
             return
         player.restart(token)
-        # Re-pin the device ID — librespot gets a new session after restart.
+        # Re-pin the device ID; librespot gets a new session after restart.
         self._client.target_device_id = None
         for _ in range(40):
             time.sleep(0.5)
@@ -275,7 +275,7 @@ class NowPlayingScreen(Screen):
             if self._client.target_device_id:
                 break
 
-    # ── audio features ────────────────────────────────────────────────────────
+    # audio features
 
     @work(thread=True)
     def _fetch_audio_features(self, track_id: str) -> None:
@@ -288,9 +288,7 @@ class NowPlayingScreen(Screen):
         self._last_energy = energy
         self.app.call_from_thread(self.query_one(Visualizer).update_track, tempo, energy)
 
-    # ── accent color from album art ───────────────────────────────────────────
-
-    # ── playback actions ──────────────────────────────────────────────────────
+    # playback actions
 
     @work(thread=True)
     def action_play_pause(self) -> None:

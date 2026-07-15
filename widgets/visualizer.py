@@ -1,4 +1,4 @@
-"""Animated bar visualizer — modern smooth bars or retro block chars."""
+"""Animated bar visualizer."""
 from __future__ import annotations
 
 import math

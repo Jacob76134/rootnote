@@ -1,4 +1,4 @@
-"""Customize screen — theme, layout, sign-out."""
+"""Customize screen."""
 from __future__ import annotations
 
 from textual.app import ComposeResult
@@ -55,7 +55,7 @@ class CustomizeScreen(Screen):
         self._draw_menu()
         self.call_after_refresh(self.app.apply_current_theme)
 
-    # ── navigation ────────────────────────────────────────────────────────────
+    # navigation
 
     def action_back(self) -> None:
         if self._page == "main":
@@ -132,7 +132,7 @@ class CustomizeScreen(Screen):
                 self._cursor = 2
                 self._draw_menu()
 
-    # ── helpers ───────────────────────────────────────────────────────────────
+    # helpers
 
     def _go(self, page: str) -> None:
         self._page   = page
@@ -154,7 +154,7 @@ class CustomizeScreen(Screen):
         if self._page == "signout": return 2
         return 1
 
-    # ── rendering ─────────────────────────────────────────────────────────────
+    # rendering
 
     def _draw_menu(self) -> None:
         palette  = get_palette(self._config)

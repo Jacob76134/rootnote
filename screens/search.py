@@ -46,7 +46,7 @@ class SearchScreen(Screen):
         self.call_after_refresh(self.app.apply_current_theme)
         self.call_after_refresh(self._refresh_mode_bar)
 
-    # ── mode switching ────────────────────────────────────────────────────────
+    # mode switching
 
     def action_mode_tracks(self)    -> None: self._set_mode("tracks")
     def action_mode_albums(self)    -> None: self._set_mode("albums")
@@ -87,7 +87,7 @@ class SearchScreen(Screen):
                     parts.append(f"[{dim}]{key} {label}[/]")
         self.query_one("#mode-bar", Label).update("  " + "   ".join(parts))
 
-    # ── input ─────────────────────────────────────────────────────────────────
+    # input
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
         query = event.value.strip()
@@ -101,7 +101,7 @@ class SearchScreen(Screen):
         else:
             self._search_tracks(query)
 
-    # ── workers ───────────────────────────────────────────────────────────────
+    # workers
 
     @work(thread=True)
     def _search_tracks(self, query: str) -> None:
@@ -133,7 +133,7 @@ class SearchScreen(Screen):
             return
         self.app.call_from_thread(self._on_playlist_results, playlists)
 
-    # ── callbacks (run on main thread via call_from_thread) ───────────────────
+    # callbacks (run on main thread via call_from_thread)
 
     def _on_track_results(self, tracks: list) -> None:
         self._show_results(tracks, "track")
@@ -144,7 +144,7 @@ class SearchScreen(Screen):
     def _on_playlist_results(self, playlists: list) -> None:
         self._show_results(playlists, "playlist")
 
-    # ── UI helpers ────────────────────────────────────────────────────────────
+    # UI helpers
 
     def _set_status(self, text: str) -> None:
         self.query_one("#search-status", Label).update(text)
@@ -162,7 +162,7 @@ class SearchScreen(Screen):
             tl.focus()
             self.call_after_refresh(lambda: setattr(tl, "index", 0))
 
-    # ── selection ─────────────────────────────────────────────────────────────
+    # selection
 
     def on_track_list_track_selected(self, event: TrackList.TrackSelected) -> None:
         self._set_status("[dim]Starting playback…[/]")

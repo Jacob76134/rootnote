@@ -1,4 +1,4 @@
-"""Slim bottom hint bar — replaces Textual's built-in Footer."""
+"""Hint bar."""
 from __future__ import annotations
 
 from textual.widgets import Static

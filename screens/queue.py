@@ -1,4 +1,4 @@
-"""Queue screen — Phase 4."""
+"""Queue screen."""
 
 from __future__ import annotations
 

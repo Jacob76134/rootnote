@@ -1,4 +1,4 @@
-"""Config management — load/save ~/.config/spotify-tui/config.toml."""
+"""Config management."""
 from __future__ import annotations
 
 import tomllib
@@ -10,7 +10,7 @@ from textual.color import Color
 CONFIG_DIR = Path.home() / ".config" / "spotify-tui"
 CONFIG_FILE = CONFIG_DIR / "config.toml"
 
-# ── palettes ──────────────────────────────────────────────────────────────────
+# palettes
 
 RETRO_PRESETS: dict[str, dict[str, str]] = {
     "phosphor-green": {
@@ -101,7 +101,7 @@ MODERN_PRESETS: dict[str, dict[str, str]] = {
 RETRO_PRESET_NAMES  = list(RETRO_PRESETS)
 MODERN_PRESET_NAMES = list(MODERN_PRESETS)
 
-# ── config dataclasses ────────────────────────────────────────────────────────
+# config dataclasses
 
 @dataclass
 class ThemeConfig:
@@ -118,7 +118,7 @@ class AppConfig:
     theme: ThemeConfig = field(default_factory=ThemeConfig)
 
 
-# ── persistence ───────────────────────────────────────────────────────────────
+# persistence
 
 def load_config() -> AppConfig:
     if not CONFIG_FILE.exists():
@@ -148,7 +148,7 @@ def save_config(config: AppConfig) -> None:
     )
 
 
-# ── palette helpers ───────────────────────────────────────────────────────────
+# palette helpers
 
 def get_palette(config: AppConfig) -> dict[str, str]:
     t = config.theme
@@ -162,7 +162,7 @@ def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
-# ── runtime theme application ─────────────────────────────────────────────────
+# runtime theme application
 
 def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     """Push palette + style mode onto all live widgets."""
@@ -183,7 +183,7 @@ def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     except Exception:
         pass
 
-    # Track lists — inline styles handle highlight/scrollbar; no CSS needed
+    # Track lists; inline styles handle highlight/scrollbar, no CSS needed
     try:
         from widgets.track_list import TrackList
         for screen in _all_screens(app):
@@ -208,7 +208,7 @@ def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     _s(app, "#queue-status",   color=palette["dim"])
     _s(app, "#search-status",  color=palette["dim"])
 
-    # Controls bar — show retro text OR modern interactive buttons based on style
+    # Controls bar; show retro text OR modern interactive buttons based on style
     try:
         retro_bar  = _find(app, "#controls-retro")
         modern_bar = _find(app, "#controls-modern")
@@ -217,7 +217,7 @@ def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     except Exception:
         pass
 
-    # ControlBtn + VolumeSlider (modern controls row) — transparent doesn't inherit inline bg
+    # ControlBtn + VolumeSlider (modern controls row); transparent doesn't inherit inline bg
     try:
         from screens.now_playing import ControlBtn, VolumeSlider
         for screen in _all_screens(app):
@@ -236,7 +236,7 @@ def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     except Exception:
         pass
 
-    # App bar — refresh every AppBar across the full screen stack
+    # App bar; refresh every AppBar across the full screen stack
     try:
         from widgets.app_bar import AppBar
         for screen in _all_screens(app):
@@ -280,7 +280,7 @@ def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     except Exception:
         pass
 
-    # Customize screen (if open) — re-render its content with updated palette
+    # Customize screen (if open); re-render its content with updated palette
     try:
         from screens.customize import CustomizeScreen
         cs = _find(app, CustomizeScreen)
@@ -288,7 +288,7 @@ def apply_theme(app, config: AppConfig) -> None:  # app: SpotifyTUI
     except Exception:
         pass
 
-    # Hint bar — refresh every HintBar across the full screen stack
+    # Hint bar; refresh every HintBar across the full screen stack
     try:
         from widgets.hint_bar import HintBar
         for screen in _all_screens(app):

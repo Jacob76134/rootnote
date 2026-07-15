@@ -1,4 +1,4 @@
-"""Device picker screen — choose Spotify Connect output."""
+"""Device picker screen."""
 from __future__ import annotations
 
 from textual import work

@@ -53,7 +53,7 @@ class TrackList(ListView):
         super().__init__(**kwargs)
         self._palette: dict = {}
 
-    # ── public API ────────────────────────────────────────────────────────────
+    # public API
 
     def load(self, items: list[dict], result_type: str = "track") -> None:
         self.clear()
@@ -92,7 +92,7 @@ class TrackList(ListView):
         except Exception:
             pass
 
-    # ── highlight management ──────────────────────────────────────────────────
+    # highlight management
 
     def _paint_highlight(self, highlighted: ListItem | None = None) -> None:
         """Set inline bg/color on the highlighted item; reset the rest to bg."""
@@ -132,7 +132,7 @@ class TrackList(ListView):
                 item.styles.color = fg
 
     def on_list_view_highlighted(self, event: ListView.Highlighted) -> None:
-        # Use event.item directly — highlighted_child may not have updated yet.
+        # Use event.item directly; highlighted_child may not have updated yet.
         self._paint_highlight(highlighted=event.item)
 
     def on_focus(self) -> None:

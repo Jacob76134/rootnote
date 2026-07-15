@@ -1,4 +1,4 @@
-"""Custom top bar — replaces Textual's built-in Header."""
+"""App bar."""
 from __future__ import annotations
 
 from textual.widgets import Static

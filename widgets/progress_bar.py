@@ -1,4 +1,4 @@
-"""Seek bar — modern smooth glyphs or retro LED segments."""
+"""Seek bar."""
 from __future__ import annotations
 
 from textual.widgets import Static
